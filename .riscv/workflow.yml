@@ -1,0 +1,11 @@
+# .riscv/workflow.yml — RISC-V CI 工作流（riscv-action-runner 自定义 YAML）
+#
+# 勿放入 .github/workflows/，否则 GitHub Actions 会尝试解析并报错。
+# Runner 须在仓库根目录执行（保证相对路径 .riscv/、build/ 正确）。
+#
+# 步骤脚本目录：.riscv/scripts/
+# 调整顺序或增删步骤：改 run_all.sh；单独调试某步：bash .riscv/scripts/xxx.sh
+
+steps:
+  - name: RISC-V CI
+    run: bash .riscv/scripts/run_all.sh
