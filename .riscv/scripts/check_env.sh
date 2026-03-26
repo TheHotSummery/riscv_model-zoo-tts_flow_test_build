@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# 检测工具链与 ONNX 相关文件（在仓库根目录执行）
+# 检测工具链与 ONNX 相关文件
 set -e
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-cd "$ROOT"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=/dev/null
+source "$SCRIPT_DIR/_common.sh"
+tts_cd_repo
 
-echo "工作区：$PWD"
+echo "工作区（仓库根）：$PWD"
 git log --oneline -3
 uname -a
 echo "--- 工具链 ---"

@@ -1,10 +1,11 @@
 # .riscv/workflow.yml — RISC-V CI 工作流（riscv-action-runner 自定义 YAML）
 #
 # 勿放入 .github/workflows/，否则 GitHub Actions 会尝试解析并报错。
-# Runner 须在仓库根目录执行（保证相对路径 .riscv/、build/ 正确）。
+# Runner 工作区：见 .riscv/scripts/_common.sh（build 与仓库分目录时自动找同级仓库）。
+# 可选环境变量：MODEL_ZOO_TTS_ROOT、MODEL_ZOO_TTS_REPO_NAME
 #
-# 步骤脚本目录：.riscv/scripts/
-# 调整顺序或增删步骤：改 run_all.sh；单独调试某步：bash .riscv/scripts/xxx.sh
+# 若当前目录是仓库根（含 .riscv/）：bash .riscv/scripts/run_all.sh
+# 若只把 scripts 拷到 workspace/build/：cd 到该目录后 bash run_all.sh
 
 steps:
   - name: RISC-V CI
